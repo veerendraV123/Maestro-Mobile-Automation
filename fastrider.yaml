@@ -1,0 +1,83 @@
+appId: com.example.fast_rider   # CHANGE: your app's package name
+name: Driver App - Login to Logout
+env:
+  PHONE_NUMBER: "8106461682"   # NOTE: only 9 digits. Indian numbers need 10. Check it.
+  OTP: "123456"
+---
+# 1. Open the app and enter the number
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "(?i).*(mobile|phone|number).*"
+    timeout: 30000
+- tapOn: "(?i).*(mobile|phone|number).*"
+- inputText: ${PHONE_NUMBER}
+- hideKeyboard
+
+# 2. Send OTP, enter OTP, verify
+- tapOn: "(?is).*send otp.*"
+- extendedWaitUntil:
+    visible: "(?i).*(verify|enter otp|verification).*"
+    timeout: 20000
+- tapOn:
+    point: "12%,40%"          # first OTP box, adjust if needed
+- inputText: ${OTP}
+- hideKeyboard
+- tapOn: "(?is).*verify.*"
+
+# 3. Home screen, then Earnings
+- extendedWaitUntil:
+    visible: "(?is).*earnings.*"
+    timeout: 30000
+- takeScreenshot: 01_home
+- tapOn: "(?is).*earnings.*"
+- waitForAnimationToEnd
+- assertVisible: "(?is).*earnings.*"
+- takeScreenshot: 02_earnings
+
+# 4. Support
+- tapOn: "(?is).*support.*"
+- waitForAnimationToEnd
+- assertVisible: "(?is).*support.*"
+- takeScreenshot: 03_support
+
+# 5. Profile
+- tapOn: "(?is).*profile.*"
+- waitForAnimationToEnd
+- takeScreenshot: 04_profile
+
+# 5.1 Verification Status (scroll down until it is visible)
+- scrollUntilVisible:
+    element: "(?is).*verification status.*"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "(?is).*verification status.*"
+- waitForAnimationToEnd
+- takeScreenshot: 05_verification_status
+- back
+
+# 5.2 Driver Badge
+- scrollUntilVisible:
+    element: "(?is).*driver badge.*"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "(?is).*driver badge.*"
+- waitForAnimationToEnd
+- takeScreenshot: 06_driver_badge
+- back
+
+# 6. Logout
+- scrollUntilVisible:
+    element: "(?is).*log ?out.*"
+    direction: DOWN
+    timeout: 20000
+- tapOn: "(?is).*log ?out.*"
+- waitForAnimationToEnd
+# if a confirmation popup appears, confirm it
+- tapOn:
+    text: "(?is).*(yes.*log ?out|yes|confirm|ok).*"
+    optional: true
+- waitForAnimationToEnd
+# the app closes after logout, so the home screen must be gone
+- assertNotVisible: "(?is).*earnings.*"
+- takeScreenshot: 07_after_logout

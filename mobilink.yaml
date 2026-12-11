@@ -1,0 +1,162 @@
+appId: com.mobilink
+name: Mobilink Master - End to End
+env:
+  PHONE_NUMBER: "9999999999"
+  OTP: "1234"
+---
+# ===== 1. Launch and splash =====
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "(?s).*One Phone All Your Devices.*"
+    timeout: 30000
+
+# ===== 2. Onboarding: 3 taps on the arrow button =====
+- tapOn:
+    point: "86%,91%"
+- extendedWaitUntil:
+    visible: "(?s).*Connected Anywhere.*"
+    timeout: 5000
+- tapOn:
+    point: "86%,91%"
+- extendedWaitUntil:
+    visible: "(?s).*Stay in Control.*"
+    timeout: 5000
+- tapOn:
+    point: "86%,91%"
+
+# ===== 3. Select Master =====
+- extendedWaitUntil:
+    visible: "(?s).*Welcome to Mobilink.*"
+    timeout: 10000
+- tapOn: "(?s).*Control and manage.*"
+
+# ===== 4. Login =====
+- extendedWaitUntil:
+    visible: "(?s).*Get OTP.*"
+    timeout: 10000
+- tapOn: "(?s).*Enter 10-digit number.*"
+- inputText: ${PHONE_NUMBER}
+- tapOn: "Get OTP"
+
+# ===== 5. Verify OTP =====
+- extendedWaitUntil:
+    visible: "(?s).*Enter verification code.*"
+    timeout: 20000
+- tapOn:
+    point: "11%,28%"          # first OTP box
+- inputText: ${OTP}
+- tapOn: "Continue"
+
+# ===== 6. Home =====
+- extendedWaitUntil:
+    visible: "(?s).*Add Device.*"
+    timeout: 30000
+- assertVisible: "(?s).*Your Devices.*"
+- takeScreenshot: 01_home
+
+# ===== 7. Notifications =====
+- tapOn:
+    point: "88%,9%"           # bell icon
+- extendedWaitUntil:
+    visible: "(?s).*All Devices.*"
+    timeout: 20000
+- tapOn: "(?s)Calls.*"
+- waitForAnimationToEnd
+- tapOn: "(?s)Messages.*"
+- waitForAnimationToEnd
+- tapOn: "(?s)Other.*"
+- waitForAnimationToEnd
+- takeScreenshot: 02_notifications
+- back
+
+# ===== 8. Profile =====
+- extendedWaitUntil:
+    visible: "(?s).*Add Device.*"
+    timeout: 10000
+- tapOn:
+    point: "11%,9%"           # profile avatar
+- extendedWaitUntil:
+    visible: "(?s).*Preferences.*"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "(?s).*Logout.*"
+    direction: DOWN
+- swipe:
+    direction: DOWN           # back to the top
+- swipe:
+    direction: DOWN
+- waitForAnimationToEnd
+
+# ===== 9. Push Notifications: on, then off =====
+- tapOn:
+    point: "83%,56%"
+- waitForAnimationToEnd
+- tapOn:
+    point: "83%,56%"
+- waitForAnimationToEnd
+
+# ===== 10. Dark Theme popup =====
+- tapOn:
+    point: "83%,65%"
+- extendedWaitUntil:
+    visible: "(?s).*Coming Soon.*"
+    timeout: 5000
+- takeScreenshot: 03_dark_theme
+- waitForAnimationToEnd
+- tapOn:
+    point: "50%,65%"          # "Got it" button
+- extendedWaitUntil:
+    notVisible: "(?s).*Coming Soon.*"
+    timeout: 5000
+
+# ===== 11. Language =====
+- tapOn: "(?s)Language.*"
+- assertVisible: "(?s).*English.*"
+- back
+
+# ===== 12. Terms & Conditions =====
+- scrollUntilVisible:
+    element: "(?s).*Logout.*"
+    direction: DOWN
+- tapOn: "(?s)Terms & Conditions.*"
+- extendedWaitUntil:
+    visible: "(?s).*ACCEPTANCE OF TERMS.*"
+    timeout: 10000
+- back
+
+# ===== 13. Privacy Policy =====
+- scrollUntilVisible:
+    element: "(?s).*Logout.*"
+    direction: DOWN
+- tapOn: "(?s)Privacy Policy.*"
+- extendedWaitUntil:
+    visible: "(?s).*About the Company.*"
+    timeout: 10000
+- back
+
+# ===== 14. About =====
+- scrollUntilVisible:
+    element: "(?s).*Logout.*"
+    direction: DOWN
+- tapOn: "(?s)About"
+- extendedWaitUntil:
+    visible: "(?s).*UPDATE HIGHLIGHTS.*"
+    timeout: 10000
+- back
+
+# ===== 15. Logout =====
+- scrollUntilVisible:
+    element: "(?s).*Logout.*"
+    direction: DOWN
+- tapOn: "Logout"
+- extendedWaitUntil:
+    visible: "(?s).*Are you sure you want to logout.*"
+    timeout: 5000
+- waitForAnimationToEnd
+- tapOn:
+    point: "67%,63%"          # red "Logout" button in the popup
+- extendedWaitUntil:
+    visible: "(?s).*Get OTP.*"
+    timeout: 15000
+- takeScreenshot: 04_logged_out

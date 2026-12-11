@@ -1,0 +1,148 @@
+appId: com.dhama.dharmadhvajam
+name: Dharmadhvajam - End to End
+env:
+  PHONE_NUMBER: "9133905401"
+  OTP: "123456"            # CHANGE if your test OTP is different (video shows it masked)
+---
+# ===== 1. Launch =====
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "(?s).*Login Activity.*"
+    timeout: 30000
+
+# ===== 2. Login =====
+- tapOn: "(?s).*Enter mobile number.*"
+- inputText: ${PHONE_NUMBER}
+- tapOn: "Proceed"
+
+# ===== 3. OTP =====
+- extendedWaitUntil:
+    visible: "(?s).*OTP Verification.*"
+    timeout: 20000
+- tapOn:
+    point: "12%,50%"        # first OTP box
+- inputText: ${OTP}
+- waitForAnimationToEnd
+- tapOn: "Verify"
+
+# ===== 4. Landing page (Posters) =====
+- extendedWaitUntil:
+    visible: "(?s).*Likes.*"
+    timeout: 30000
+- takeScreenshot: 01_posters
+
+# ===== 5. Subscription tab =====
+- tapOn:
+    point: "69%,93%"
+- waitForAnimationToEnd
+- takeScreenshot: 02_subscription
+
+# ===== 6. Menu tab =====
+- tapOn:
+    point: "88%,93%"
+- extendedWaitUntil:
+    visible: "(?s).*Log Out.*"
+    timeout: 15000
+- assertVisible: "(?s).*Bookmarks.*"
+- takeScreenshot: 03_menu
+
+# ===== 7. Videos tab =====
+- tapOn:
+    point: "31%,93%"
+- waitForAnimationToEnd
+- takeScreenshot: 04_videos
+
+# ===== 8. News tab =====
+- tapOn:
+    point: "11%,93%"
+- extendedWaitUntil:
+    visible: "(?s).*Top News.*"
+    timeout: 20000
+# let the red "NO plan available" banner disappear
+- extendedWaitUntil:
+    notVisible: "(?s).*NO plan available.*"
+    timeout: 10000
+
+# ===== 9. Top News > View All =====
+- tapOn:
+    text: "(?s).*View All.*"
+    index: 0
+- extendedWaitUntil:
+    notVisible: "(?s).*Latest News.*"
+    timeout: 10000
+- takeScreenshot: 05_top_news
+- back
+
+# ===== 10. Latest News > View All =====
+- extendedWaitUntil:
+    visible: "(?s).*Latest News.*"
+    timeout: 10000
+- tapOn:
+    text: "(?s).*View All.*"
+    index: 1
+- extendedWaitUntil:
+    notVisible: "(?s).*Top News.*"
+    timeout: 10000
+- takeScreenshot: 06_latest_news
+- back
+
+# ===== 11. Articles tab (top right) =====
+- extendedWaitUntil:
+    visible: "(?s).*Top News.*"
+    timeout: 10000
+- tapOn:
+    point: "75%,9%"
+- extendedWaitUntil:
+    visible: "(?s).*Top Articles.*"
+    timeout: 15000
+
+# ===== 12. Top Articles > View All =====
+- tapOn:
+    text: "(?s).*View All.*"
+    index: 0
+- extendedWaitUntil:
+    notVisible: "(?s).*Latest Articles.*"
+    timeout: 10000
+- takeScreenshot: 07_top_articles
+- back
+
+# ===== 13. Latest Articles > View All =====
+- extendedWaitUntil:
+    visible: "(?s).*Latest Articles.*"
+    timeout: 10000
+- tapOn:
+    text: "(?s).*View All.*"
+    index: 1
+- extendedWaitUntil:
+    notVisible: "(?s).*Top Articles.*"
+    timeout: 10000
+- takeScreenshot: 08_latest_articles
+- back
+- assertVisible: "(?s).*Top Articles.*"
+
+# ===== 14. Go to Menu again =====
+- tapOn:
+    point: "88%,93%"
+- extendedWaitUntil:
+    visible: "(?s).*Log Out.*"
+    timeout: 15000
+- takeScreenshot: 09_menu_before_logout
+
+# ===== 15. Logout =====
+- tapOn: "(?s).*Log Out.*"
+
+# ===== Logout popup: tap "YES, LOGOUT" =====
+- extendedWaitUntil:
+    visible: "(?s).*Are you sure you want to.*"
+    timeout: 10000
+- tapOn: "(?i)yes, logout"
+- extendedWaitUntil:
+    notVisible: "(?s).*Are you sure you want to.*"
+    timeout: 10000
+
+# ===== 16. Verify logout =====
+- extendedWaitUntil:
+    visible: "(?s).*Login Activity.*"
+    timeout: 15000
+- takeScreenshot: 10_logged_outa

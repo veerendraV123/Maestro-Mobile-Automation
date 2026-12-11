@@ -1,0 +1,290 @@
+appId: com.pixelmind.brando
+name: Brando - End to End (Login, Home, Menu, Logout)
+env:
+  PHONE_NUMBER: "9961593179"
+  OTP: "1234"
+---
+# =====================================================
+# 1. OPEN THE APP
+# =====================================================
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "(?is).*(redefining your|continue as guest).*"
+    timeout: 30000
+- takeScreenshot: 01_welcome
+
+# Tap the "get started" arrow button. If it has no text, tap its position (right of the logo).
+- tapOn:
+    text: "(?is).*get started.*"
+    optional: true
+- runFlow:
+    when:
+      notVisible: "(?is).*what.s your number.*"
+    commands:
+      - tapOn:
+          point: "85%,41%"
+- extendedWaitUntil:
+    visible: "(?is).*what.s your number.*"
+    timeout: 15000
+
+# =====================================================
+# 2. NUMBER PAGE
+# =====================================================
+# Close the Google "Choose a phone number" popup if it appears
+- runFlow:
+    when:
+      visible: "(?is).*choose a phone number.*"
+    commands:
+      - back
+- waitForAnimationToEnd
+- takeScreenshot: 02_number_page
+
+- tapOn: "(?is).*enter mobile number.*"
+- inputText: ${PHONE_NUMBER}
+- hideKeyboard
+- takeScreenshot: 03_number_entered
+# "Continue" button (not "Continue as guest")
+- tapOn: '(?is)continue(?!\s*as guest).*'
+
+# =====================================================
+# 3. OTP
+# =====================================================
+- extendedWaitUntil:
+    visible: "(?is).*enter otp.*"
+    timeout: 20000
+- tapOn: "(?is).*enter otp.*"
+- inputText: ${OTP}
+- hideKeyboard
+- takeScreenshot: 04_otp_entered
+- tapOn: "(?is)login"
+
+# =====================================================
+# 4. HOME PAGE
+# =====================================================
+- extendedWaitUntil:
+    visible: "(?is).*explore brando.*"
+    timeout: 30000
+- assertVisible: "(?is).*explore brando.*"
+- takeScreenshot: 05_home
+
+# =====================================================
+# 5. HOME TILES
+# =====================================================
+# Book Hostel
+- tapOn: "(?is).*book hostel.*"
+- extendedWaitUntil:
+    visible: "(?is).*hostels.*"
+    timeout: 15000
+- takeScreenshot: 06_book_hostel
+- back
+- extendedWaitUntil:
+    visible: "(?is).*explore brando.*"
+    timeout: 15000
+
+# Add Hostel
+- tapOn: "(?is).*add hostel.*"
+- waitForAnimationToEnd
+- takeScreenshot: 07_add_hostel
+- back
+- extendedWaitUntil:
+    visible: "(?is).*explore brando.*"
+    timeout: 15000
+
+# Working people
+- tapOn: "(?is).*working people.*"
+- waitForAnimationToEnd
+- takeScreenshot: 08_working_people
+- back
+- extendedWaitUntil:
+    visible: "(?is).*explore brando.*"
+    timeout: 15000
+
+# Business Owner
+- tapOn: "(?is).*business owner.*"
+- waitForAnimationToEnd
+- takeScreenshot: 09_business_owner
+- back
+- extendedWaitUntil:
+    visible: "(?is).*explore brando.*"
+    timeout: 15000
+
+# Agri Sell
+- scrollUntilVisible:
+    element: "(?is).*agri sell.*"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "(?is).*agri sell.*"
+- extendedWaitUntil:
+    visible: "(?is).*agri sell.*"
+    timeout: 15000
+- takeScreenshot: 10_agri_sell
+- back
+- extendedWaitUntil:
+    visible: "(?is).*explore brando.*"
+    timeout: 15000
+
+# Agri Buy
+- scrollUntilVisible:
+    element: "(?is).*agri buy.*"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "(?is).*agri buy.*"
+- waitForAnimationToEnd
+- takeScreenshot: 11_agri_buy
+- back
+- extendedWaitUntil:
+    visible: "(?is).*explore brando.*"
+    timeout: 15000
+
+# "Coming Soon" tiles: Buy, Sell, Brand, Influencers, Entrepreneurs, Funders
+- scrollUntilVisible:
+    element: "(?i)buy"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "(?i)buy"
+- extendedWaitUntil:
+    visible: "(?is).*coming soon.*"
+    timeout: 10000
+- takeScreenshot: 12_buy_coming_soon
+- tapOn: "(?is).*back to explore.*"
+
+- tapOn: "(?i)sell"
+- extendedWaitUntil:
+    visible: "(?is).*coming soon.*"
+    timeout: 10000
+- takeScreenshot: 13_sell_coming_soon
+- tapOn: "(?is).*back to explore.*"
+
+- scrollUntilVisible:
+    element: "(?i)influencers"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "(?i)brand"
+- extendedWaitUntil:
+    visible: "(?is).*coming soon.*"
+    timeout: 10000
+- takeScreenshot: 14_brand_coming_soon
+- tapOn: "(?is).*back to explore.*"
+
+- tapOn: "(?i)influencers"
+- extendedWaitUntil:
+    visible: "(?is).*coming soon.*"
+    timeout: 10000
+- takeScreenshot: 15_influencers_coming_soon
+- tapOn: "(?is).*back to explore.*"
+
+- scrollUntilVisible:
+    element: "(?i)funders"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "(?i)entrepreneurs"
+- extendedWaitUntil:
+    visible: "(?is).*coming soon.*"
+    timeout: 10000
+- takeScreenshot: 16_entrepreneurs_coming_soon
+- tapOn: "(?is).*back to explore.*"
+
+- tapOn: "(?i)funders"
+- extendedWaitUntil:
+    visible: "(?is).*coming soon.*"
+    timeout: 10000
+- takeScreenshot: 17_funders_coming_soon
+- tapOn: "(?is).*back to explore.*"
+- extendedWaitUntil:
+    visible: "(?is).*explore brando.*|.*funders.*"
+    timeout: 15000
+
+# =====================================================
+# 6. BOTTOM TABS
+# =====================================================
+# Feeds
+- tapOn: "(?i)feeds"
+- extendedWaitUntil:
+    visible: "(?is).*feeds.*"
+    timeout: 15000
+- takeScreenshot: 18_feeds
+
+# Centre logo button (Farm to Home)
+- tapOn:
+    point: "50%,93%"
+- waitForAnimationToEnd
+- takeScreenshot: 19_farm_to_home
+- back
+
+# Account
+- tapOn: "(?i)account"
+- extendedWaitUntil:
+    visible: "(?is).*ledger analysis.*"
+    timeout: 15000
+- takeScreenshot: 20_account_ledger
+
+# =====================================================
+# 7. MENU
+# =====================================================
+- tapOn: "(?i)menu"
+- extendedWaitUntil:
+    visible: "(?is).*personal information.*"
+    timeout: 15000
+- takeScreenshot: 21_menu
+
+# Personal Information
+- tapOn: "(?is).*personal information.*"
+- waitForAnimationToEnd
+- takeScreenshot: 22_personal_information
+- back
+- extendedWaitUntil:
+    visible: "(?is).*my orders.*"
+    timeout: 10000
+
+# My Orders
+- tapOn: "(?is).*my orders.*"
+- extendedWaitUntil:
+    visible: "(?is).*order history.*"
+    timeout: 15000
+- takeScreenshot: 23_my_orders
+- back
+- extendedWaitUntil:
+    visible: "(?is).*my bookings.*"
+    timeout: 10000
+
+# My Bookings
+- tapOn: "(?is).*my bookings.*"
+- extendedWaitUntil:
+    visible: "(?is).*booking history.*"
+    timeout: 15000
+- takeScreenshot: 24_my_bookings
+- back
+- extendedWaitUntil:
+    visible: "(?is).*contact us.*"
+    timeout: 10000
+
+# Contact Us
+- tapOn: "(?is).*contact us.*"
+- waitForAnimationToEnd
+- takeScreenshot: 25_contact_us
+- back
+- extendedWaitUntil:
+    visible: "(?is).*personal information.*"
+    timeout: 10000
+
+# =====================================================
+# 8. LOGOUT
+# =====================================================
+- scrollUntilVisible:
+    element: "(?is).*logout.*"
+    direction: DOWN
+    timeout: 15000
+- tapOn: "(?is).*logout.*"
+- extendedWaitUntil:
+    visible: "(?is).*are you sure you want to.*"
+    timeout: 10000
+- takeScreenshot: 26_logout_popup
+- tapOn: "(?is).*yes, log me out.*"
+
+# Back on the welcome page
+- extendedWaitUntil:
+    visible: "(?is).*(redefining your|continue as guest).*"
+    timeout: 20000
+- assertNotVisible: "(?is).*explore brando.*"
+- takeScreenshot: 27_logged_out
